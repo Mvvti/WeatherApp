@@ -1,91 +1,95 @@
-# electron-vite-react
+# Weather Widget
 
-[![awesome-vite](https://awesome.re/mentioned-badge.svg)](https://github.com/vitejs/awesome-vite)
-![GitHub stars](https://img.shields.io/github/stars/caoxiemeihao/vite-react-electron?color=fa6470)
-![GitHub issues](https://img.shields.io/github/issues/caoxiemeihao/vite-react-electron?color=d8b22d)
-![GitHub license](https://img.shields.io/github/license/caoxiemeihao/vite-react-electron)
-[![Required Node.JS >= 14.18.0 || >=16.0.0](https://img.shields.io/static/v1?label=node&message=14.18.0%20||%20%3E=16.0.0&logo=node.js&color=3f893e)](https://nodejs.org/about/releases)
+Desktop weather widget for Windows built with Electron, React, TypeScript, Tailwind CSS, Framer Motion, and Open-Meteo.
 
-English | [简体中文](README.zh-CN.md)
+The app runs as a small frameless widget on the desktop and shows current weather conditions with animated backgrounds. It also includes a separate forecast window, tray menu controls, persisted settings, and Windows autostart support.
 
-## 👀 Overview
+## Features
 
-📦 Ready out of the box  
-🎯 Based on the official [template-react-ts](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts), project structure will be familiar to you  
-🌱 Easily extendable and customizable  
-💪 Supports Node.js API in the renderer process  
-🔩 Supports C/C++ native addons  
-🐞 Debugger configuration included  
-🖥 Easy to implement multiple windows  
+- Frameless transparent desktop widget
+- Animated weather backgrounds
+- Current weather powered by Open-Meteo
+- Hourly and daily forecast in a separate window
+- Tray menu with quick actions
+- Persisted user settings with Zustand
+- Optional Windows autostart
+- Electron preload bridge with isolated IPC
 
-## 🛫 Quick Setup
+## Tech Stack
 
-```sh
-# clone the project
-git clone https://github.com/electron-vite/electron-vite-react.git
+- Electron
+- electron-vite
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Zustand
+- electron-store
+- Open-Meteo API
 
-# enter the project directory
-cd electron-vite-react
+## Getting Started
 
-# install dependency
+### Requirements
+
+- Node.js 18+
+- npm 9+
+- Windows 10/11 recommended
+
+### Install
+
+```bash
 npm install
+```
 
-# develop
+### Run in Development
+
+```bash
 npm run dev
 ```
 
-## 🐞 Debug
+### Type Check
 
-![electron-vite-react-debug.gif](/electron-vite-react-debug.gif)
-
-## 📂 Directory structure
-
-Familiar React application structure, just with `electron` folder on the top :wink:  
-*Files in this folder will be separated from your React application and built into `dist-electron`*  
-
-```tree
-├── electron                                 Electron-related code
-│   ├── main                                 Main-process source code
-│   └── preload                              Preload-scripts source code
-│
-├── release                                  Generated after production build, contains executables
-│   └── {version}
-│       ├── {os}-{os_arch}                   Contains unpacked application executable
-│       └── {app_name}_{version}.{ext}       Installer for the application
-│
-├── public                                   Static assets
-└── src                                      Renderer source code, your React application
+```bash
+npm run typecheck
 ```
 
-<!--
-## 🚨 Be aware
+### Build
 
-This template integrates Node.js API to the renderer process by default. If you want to follow **Electron Security Concerns** you might want to disable this feature. You will have to expose needed API by yourself.  
-
-To get started, remove the option as shown below. This will [modify the Vite configuration and disable this feature](https://github.com/electron-vite/vite-plugin-electron-renderer#config-presets-opinionated).
-
-```diff
-# vite.config.ts
-
-export default {
-  plugins: [
-    ...
--   // Use Node.js API in the Renderer-process
--   renderer({
--     nodeIntegration: true,
--   }),
-    ...
-  ],
-}
+```bash
+npm run build
 ```
--->
 
-## 🔧 Additional features
+## Project Structure
 
-1. electron-updater 👉 [see docs](src/components/update/README.md)
-1. playwright
+```text
+weather-widget/
+├─ src/
+│  ├─ main/              # Electron main process
+│  ├─ preload/           # Secure IPC bridge
+│  └─ renderer/
+│     └─ src/
+│        ├─ api/         # Weather API layer
+│        ├─ components/  # UI components
+│        ├─ hooks/       # React hooks
+│        ├─ store/       # Zustand stores
+│        └─ utils/       # Mapping and helpers
+├─ public/
+├─ build/
+└─ electron-builder.json
+```
 
-## ❔ FAQ
+## How It Works
 
-- [C/C++ addons, Node.js modules - Pre-Bundling](https://github.com/electron-vite/vite-plugin-electron-renderer#dependency-pre-bundling)
-- [dependencies vs devDependencies](https://github.com/electron-vite/vite-plugin-electron-renderer#dependencies-vs-devdependencies)
+- The main widget window is a small frameless Electron window.
+- Weather data is fetched from Open-Meteo without requiring an API key.
+- User settings such as city, units, and refresh interval are stored locally.
+- Clicking the widget or using the tray menu opens a second forecast window.
+
+## Notes
+
+- This project is currently configured as a desktop app, not an npm package.
+- The repository includes Electron build configuration for packaging on Windows.
+
+## License
+
+MIT
